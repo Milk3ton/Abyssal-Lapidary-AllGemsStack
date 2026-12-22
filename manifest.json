@@ -1,0 +1,75 @@
+{
+  "name": "宝石效果全叠加 (All Gems Stack)",
+  "id": "GCMC-AllGemsStack",
+  "version": "1.0.2",
+  "created": "2026-12-23",
+  "target": {
+    "game": "Abyssal Lapidary",
+    "steam_appid": "3797790",
+    "version": "1.0.7",
+    "steam_buildid": "27480323",
+    "engine": "Unreal Engine 5.7.4 (++UE5+Release-5.7-CL-51494982)",
+    "executable_sha256": "6aa66b7254085542cd9403058bf6934439ab05c43aa1659854029455eb329737",
+    "base_utoc_sha256": "57084a6429632da2cf4971d450d094d3fb83ee53e664df97ddcac22fc2fb9c08",
+    "base_ucas_sha256": "3b259a9b3d7c993318a6962eea59e983ffbdbd0f8915c9e3da63c8218194dff7"
+  },
+  "payload": {
+    "GCMC-AllGemsStack_P.utoc": {
+      "size": 692,
+      "sha256": "f5a41d34e6a9731a4b6343e8debeb618dd7f08cff9e9dfe906451ff864c5cc9a"
+    },
+    "GCMC-AllGemsStack_P.ucas": {
+      "size": 437572,
+      "sha256": "3b636e9764666d387a5ce93cbbc295184ea1e1ecba5727da63fda2c6ff75e6dd"
+    },
+    "GCMC-AllGemsStack_P.pak": {
+      "size": 347,
+      "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd"
+    }
+  },
+  "modified_packages": [
+    {
+      "path": "/Game/AGCMC/OreAndGem/Adornment/BP_JewelryActor",
+      "functions": [
+        "RebuildMainGem"
+      ]
+    },
+    {
+      "path": "/Game/AGCMC/CharacterAndItem/BP_CharacterSubsystem",
+      "functions": [
+        "ApplyAdornmentItemModifiers"
+      ]
+    }
+  ],
+  "behavior": {
+    "all_real_gems_stack": true,
+    "negative_modifiers_included": true,
+    "imitation_gems_excluded": true,
+    "modifier_arithmetic": "left to the game's native attribute subsystem (bStackable=true, bSelectMax=false); no custom percentage formula",
+    "old_jewelry": "must be re-edited or re-crafted once to bake all-gem modifiers"
+  },
+  "validation": {
+    "in_game_loaded": true,
+    "in_game_tested": true,
+    "mode": "static checks plus user gameplay; latest save inspected for active modifiers",
+    "retoc_verify": "verified",
+    "v1_0_0_status": "rejected: Shipping deserialization failed with Bad export index in ApplyAdornmentItemModifiers",
+    "v1_0_1_status": "loaded successfully; latest save contained both ruby FacetedGemSell modifiers in the active modifier list"
+  },
+  "changelog": [
+    "1.0.0 - all-gem changes; static checks passed; runtime crash on loading BP_CharacterSubsystem",
+    "1.0.1 - reverted all structural bytecode edits; now only 3 operand bytes differ from original; loaded successfully in game; save showed both ruby modifiers active",
+    "1.0.2 - added double-click install.bat and uninstall.bat wrappers; mod payload is identical to 1.0.1"
+  ],
+  "install": {
+    "copy_to": "GCMC/Content/Paks",
+    "files": [
+      "GCMC-AllGemsStack_P.utoc",
+      "GCMC-AllGemsStack_P.ucas",
+      "GCMC-AllGemsStack_P.pak"
+    ],
+    "installer": "install.bat",
+    "uninstaller": "uninstall.bat",
+    "script_implementations": ["install.ps1", "uninstall.ps1"]
+  }
+}
