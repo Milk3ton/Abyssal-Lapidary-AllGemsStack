@@ -1,4 +1,4 @@
-# 宝石效果全叠加（All Gems Stack）v1.1.3
+# 宝石效果全叠加（All Gems Stack）v1.1.4
 
 适用游戏：**Abyssal Lapidary（地渊珠宝匠）**
 
@@ -19,6 +19,17 @@
 - 每颗宝石原本的 `Add` / `Multiply` 类型和数值不变，最终合成公式仍由**游戏原生属性系统**计算；本模组没有另写百分比公式。
 - **仿制宝石（设计图纸用的占位宝石）仍然不提供属性**，原版对“非真实宝石”的过滤保留。
 - 没有修改宝石、饰品、数据表或存档的数值。
+
+### v1.1.4 更新公告
+
+饰品制作完成界面对宝石效果进行了 UI 更新，现在可以通过拖动滚动条查看多颗宝石效果。
+
+**bug修复：**
+修复了饰品制作完成界面镶嵌过多宝石时，宝石信息 UI 将“完成打造”按钮挤出屏幕的 bug。
+
+- 词条列表固定在高度 240 的滚动区域中，滚动条常驻显示、宽 20 像素，可用鼠标左键按住拖动；
+- 同时把运行时 `VerticalBox_JewelryModifier->SetVisibility` 的可见性从 `HitTestInvisible` 改为 `SelfHitTestInvisible`，确保拖动输入能到达滚动条；
+- 下方“完成打造”“摄影模式”“保存方案”按钮恢复固定位置。
 
 ### v1.1.2 / v1.1.3 新增：制作台列表可拖动滚动条
 
@@ -105,11 +116,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
   `Overlay_1 → OverlaySlot_0 → ScrollBox（包在已设为高度 240 的 SizeBox_JewelryModifiers 内）→ ScrollBoxSlot → VerticalBox_JewelryModifiers → 词条卡片`，
   并能识别 `ScrollBox` / `ScrollBoxSlot` 类型；同时读回 `AlwaysShowScrollbar=true`、`AlwaysShowScrollbarTrack=true`、`ScrollBarVisibility=Visible`、`ScrollbarThickness=20`。反编译 `UpdateMetric` 确认 `SizeBox_JewelryModifiers->SetVisibility` 的常量已从 `3 (HitTestInvisible)` 变为 `4 (SelfHitTestInvisible)`。
 - **游戏内确认（v1.1.3）：** 制作台词条区成功限制在固定高度内，鼠标左键可按住加宽后的滚动条拖动，查看其余宝石卡片；`完成打造` 按钮不再随宝石数量下移。
+- v1.1.4：`retoc verify` 通过；用 CUE4Parse 从新容器重新加载了四个被替换包，`WBP_JewelryResult` 的新控件链为
+  `VerticalBox_0 → VerticalBoxSlot_7 → SizeBox_JewelryModifierScroll（高度 240）→ SizeBoxSlot → ScrollBox_JewelryModifier → ScrollBoxSlot → VerticalBox_JewelryModifier`，
+  并能识别 `ScrollBox` / `ScrollBoxSlot` 类型；同时读回相同的滚动条常驻显示与 20 像素宽度属性。反编译确认 `VerticalBox_JewelryModifier->SetVisibility` 的条件分支常量已从 `3 (HitTestInvisible)` 变为 `4 (SelfHitTestInvisible)`。
+- **游戏内确认（v1.1.4）：** 制作完成确认界面词条列表固定在高度 240 的滚动区域内，鼠标左键可按住滚动条拖动查看全部卡片；“完成打造”“摄影模式”“保存方案”按钮不再被挤出屏幕。
 
 ## 文件校验值
 
 | 文件 | 字节数 | SHA-256 |
 | --- | ---: | --- |
-| `GCMC-AllGemsStack_P.utoc` | 855 | `C3B0AC9CB0B4355A8125BA2ECD9393158581FAE6014177628D1717BDB291E8C5` |
-| `GCMC-AllGemsStack_P.ucas` | 688218 | `04833CC2AED6509EC11AF1C7070E9AD179B5D13CF4D9FFC4B5D3722DFB52AA01` |
+| `GCMC-AllGemsStack_P.utoc` | 954 | `CBDDA2D9C75C19A506B160E8DA97F98BE72F0CB31B9ADB4D178F425BFFD960CD` |
+| `GCMC-AllGemsStack_P.ucas` | 726304 | `E876773F6180B3AE8FB8D8D45EF5956E2E4F33C90D03428593E2DF00F4628B92` |
 | `GCMC-AllGemsStack_P.pak` | 347 | `75E7144577253917F6DA7312EF5E585B12FB728226A22B0938323751A6B555CD` |

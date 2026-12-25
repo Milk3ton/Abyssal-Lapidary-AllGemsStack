@@ -1,7 +1,7 @@
 {
   "name": "宝石效果全叠加 (All Gems Stack)",
   "id": "GCMC-AllGemsStack",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "created": "2026-12-26",
   "target": {
     "game": "Abyssal Lapidary",
@@ -15,12 +15,12 @@
   },
   "payload": {
     "GCMC-AllGemsStack_P.utoc": {
-      "size": 855,
-      "sha256": "c3b0ac9cb0b4355a8125ba2ecd9393158581fae6014177628d1717bdb291e8c5"
+      "size": 954,
+      "sha256": "cbdda2d9c75c19a506b160e8da97f98be72f0cb31b9adb4d178f425bffd960cd"
     },
     "GCMC-AllGemsStack_P.ucas": {
-      "size": 688218,
-      "sha256": "04833cc2aed6509ec11af1c7070e9ad179b5d13cf4d9ffc4b5d3722dfb52aa01"
+      "size": 726304,
+      "sha256": "e876773f6180b3ae8fb8d8d45ef5956e2e4f33c90d03428593e2df00f4628b92"
     },
     "GCMC-AllGemsStack_P.pak": {
       "size": 347,
@@ -50,6 +50,17 @@
         "ScrollBox: ScrollBarVisibility=Visible, AlwaysShowScrollbar=true, AlwaysShowScrollbarTrack=true, ScrollbarThickness=20x20",
         "UpdateMetric bytecode: SizeBox_JewelryModifiers SetVisibility constant 3 (HitTestInvisible) -> 4 (SelfHitTestInvisible)"
       ]
+    },
+    {
+      "path": "/Game/AGCMC/OreAndGem/Adornment/Widgets/WBP_JewelryResult",
+      "functions": [
+        "ExecuteUbergraph_WBP_JewelryResult"
+      ],
+      "changes": [
+        "widget tree: new SizeBox_JewelryModifierScroll HeightOverride=240 -> SizeBoxSlot -> ScrollBox_JewelryModifier -> ScrollBoxSlot -> existing VerticalBox_JewelryModifier",
+        "ScrollBox: ScrollBarVisibility=Visible, AlwaysShowScrollbar=true, AlwaysShowScrollbarTrack=true, ScrollbarThickness=20x20",
+        "ExecuteUbergraph_WBP_JewelryResult bytecode: VerticalBox_JewelryModifier SetVisibility constant 3 (HitTestInvisible) -> 4 (SelfHitTestInvisible)"
+      ]
     }
   ],
   "behavior": {
@@ -59,15 +70,17 @@
     "modifier_arithmetic": "left to the game's native attribute subsystem (bStackable=true, bSelectMax=false); no custom percentage formula",
     "old_jewelry": "must be re-edited or re-crafted once to bake all-gem modifiers",
     "craft_list": "fixed height 240, drag scrollbar with the left mouse button",
-    "adornment_detail_preview": "still displays only one effect entry; actual modifiers in the save and settlement remain complete (out of scope)"
+    "adornment_detail_preview": "still displays only one effect entry; actual modifiers in the save and settlement remain complete (out of scope)",
+    "result_list": "fixed height 240, drag scrollbar with the left mouse button"
   },
   "validation": {
     "in_game_loaded": true,
     "in_game_tested": true,
     "v1_1_3_in_game_ui_confirmed": true,
     "retoc_verify": "verified",
-    "cpe_parse": "WBP_JewelryMaking FullyLoaded=True CanDeserialize=True; scroll properties and SetVisibility=4 read back",
-    "user_report": "v1.1.3: fixed-height card list and left-button scrollbar drag confirmed in game"
+    "cpe_parse": "v1.1.4: four modified packages FullyLoaded=True CanDeserialize=True; both WBP_JewelryMaking and WBP_JewelryResult expose the same scrollbar properties and SetVisibility=4",
+    "user_report": "v1.1.3: crafting-page list drag confirmed; v1.1.4: post-finish result-screen list drag and buttons confirmed",
+    "v1_1_4_in_game_ui_confirmed": true
   },
   "changelog": [
     "1.0.0 - all-gem changes; static checks passed; runtime crash on loading BP_CharacterSubsystem",
@@ -76,7 +89,8 @@
     "1.1.0 - attempted a ScrollBox on WBP_JewelryResult; wrong screen, no visible effect (not published)",
     "1.1.1 - moved scroll region to WBP_JewelryMaking with fixed height 240; list was constrained but scroll input did not work yet (not published)",
     "1.1.2 - always-visible 20px scrollbar; still blocked by the parent's HitTestInvisible (not published)",
-    "1.1.3 - UpdateMetric now sets SizeBox_JewelryModifiers to SelfHitTestInvisible; left-button scrollbar drag confirmed in game"
+    "1.1.3 - UpdateMetric now sets SizeBox_JewelryModifiers to SelfHitTestInvisible; left-button scrollbar drag confirmed in game",
+    "1.1.4 - also add fixed-height 240 draggable ScrollBox to post-finish result screen WBP_JewelryResult; switch its VerticalBox_JewelryModifier visibility 3 -> 4; confirmed in game"
   ],
   "install": {
     "copy_to": "GCMC/Content/Paks",
