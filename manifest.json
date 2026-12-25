@@ -1,8 +1,8 @@
 {
   "name": "宝石效果全叠加 (All Gems Stack)",
   "id": "GCMC-AllGemsStack",
-  "version": "1.0.2",
-  "created": "2026-12-23",
+  "version": "1.1.3",
+  "created": "2026-12-26",
   "target": {
     "game": "Abyssal Lapidary",
     "steam_appid": "3797790",
@@ -15,12 +15,12 @@
   },
   "payload": {
     "GCMC-AllGemsStack_P.utoc": {
-      "size": 692,
-      "sha256": "f5a41d34e6a9731a4b6343e8debeb618dd7f08cff9e9dfe906451ff864c5cc9a"
+      "size": 855,
+      "sha256": "c3b0ac9cb0b4355a8125ba2ecd9393158581fae6014177628d1717bdb291e8c5"
     },
     "GCMC-AllGemsStack_P.ucas": {
-      "size": 437572,
-      "sha256": "3b636e9764666d387a5ce93cbbc295184ea1e1ecba5727da63fda2c6ff75e6dd"
+      "size": 688218,
+      "sha256": "04833cc2aed6509ec11af1c7070e9ad179b5d13cf4d9ffc4b5d3722dfb52aa01"
     },
     "GCMC-AllGemsStack_P.pak": {
       "size": 347,
@@ -39,6 +39,17 @@
       "functions": [
         "ApplyAdornmentItemModifiers"
       ]
+    },
+    {
+      "path": "/Game/AGCMC/OreAndGem/Adornment/Widgets/WBP_JewelryMaking",
+      "functions": [
+        "UpdateMetric"
+      ],
+      "changes": [
+        "widget tree: SizeBox_JewelryModifiers HeightOverride=240; insert ScrollBox_JewelryModifiers -> ScrollBoxSlot_JewelryModifiers around VerticalBox_JewelryModifiers",
+        "ScrollBox: ScrollBarVisibility=Visible, AlwaysShowScrollbar=true, AlwaysShowScrollbarTrack=true, ScrollbarThickness=20x20",
+        "UpdateMetric bytecode: SizeBox_JewelryModifiers SetVisibility constant 3 (HitTestInvisible) -> 4 (SelfHitTestInvisible)"
+      ]
     }
   ],
   "behavior": {
@@ -46,20 +57,26 @@
     "negative_modifiers_included": true,
     "imitation_gems_excluded": true,
     "modifier_arithmetic": "left to the game's native attribute subsystem (bStackable=true, bSelectMax=false); no custom percentage formula",
-    "old_jewelry": "must be re-edited or re-crafted once to bake all-gem modifiers"
+    "old_jewelry": "must be re-edited or re-crafted once to bake all-gem modifiers",
+    "craft_list": "fixed height 240, drag scrollbar with the left mouse button",
+    "adornment_detail_preview": "still displays only one effect entry; actual modifiers in the save and settlement remain complete (out of scope)"
   },
   "validation": {
     "in_game_loaded": true,
     "in_game_tested": true,
-    "mode": "static checks plus user gameplay; latest save inspected for active modifiers",
+    "v1_1_3_in_game_ui_confirmed": true,
     "retoc_verify": "verified",
-    "v1_0_0_status": "rejected: Shipping deserialization failed with Bad export index in ApplyAdornmentItemModifiers",
-    "v1_0_1_status": "loaded successfully; latest save contained both ruby FacetedGemSell modifiers in the active modifier list"
+    "cpe_parse": "WBP_JewelryMaking FullyLoaded=True CanDeserialize=True; scroll properties and SetVisibility=4 read back",
+    "user_report": "v1.1.3: fixed-height card list and left-button scrollbar drag confirmed in game"
   },
   "changelog": [
     "1.0.0 - all-gem changes; static checks passed; runtime crash on loading BP_CharacterSubsystem",
-    "1.0.1 - reverted all structural bytecode edits; now only 3 operand bytes differ from original; loaded successfully in game; save showed both ruby modifiers active",
-    "1.0.2 - added double-click install.bat and uninstall.bat wrappers; mod payload is identical to 1.0.1"
+    "1.0.1 - reverted all structural bytecode edits; only 3 operand bytes differ from original; loaded successfully in game; save showed both ruby modifiers active",
+    "1.0.2 - added double-click install.bat and uninstall.bat wrappers; payload identical to 1.0.1",
+    "1.1.0 - attempted a ScrollBox on WBP_JewelryResult; wrong screen, no visible effect (not published)",
+    "1.1.1 - moved scroll region to WBP_JewelryMaking with fixed height 240; list was constrained but scroll input did not work yet (not published)",
+    "1.1.2 - always-visible 20px scrollbar; still blocked by the parent's HitTestInvisible (not published)",
+    "1.1.3 - UpdateMetric now sets SizeBox_JewelryModifiers to SelfHitTestInvisible; left-button scrollbar drag confirmed in game"
   ],
   "install": {
     "copy_to": "GCMC/Content/Paks",
@@ -70,6 +87,9 @@
     ],
     "installer": "install.bat",
     "uninstaller": "uninstall.bat",
-    "script_implementations": ["install.ps1", "uninstall.ps1"]
+    "script_implementations": [
+      "install.ps1",
+      "uninstall.ps1"
+    ]
   }
 }

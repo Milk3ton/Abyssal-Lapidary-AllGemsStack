@@ -1,6 +1,10 @@
-# 宝石效果全叠加（All Gems Stack）v1.0.2
+# 宝石效果全叠加（All Gems Stack）v1.1.3
 
 适用游戏：**Abyssal Lapidary（地渊珠宝匠）**
+
+- Steam AppID：`3797790`
+- 目标版本：`1.0.7`，Steam 构建 `27480323`
+- 引擎：Unreal Engine `5.7.4`（`++UE5+Release-5.7-CL-51494982`），Shipping + IoStore 容器
 
 ## 这个模组改了什么
 
@@ -16,13 +20,25 @@
 - **仿制宝石（设计图纸用的占位宝石）仍然不提供属性**，原版对“非真实宝石”的过滤保留。
 - 没有修改宝石、饰品、数据表或存档的数值。
 
+### v1.1.2 / v1.1.3 新增：制作台列表可拖动滚动条
+
+多宝石饰品在制作台右侧会为每颗宝石生成一张词条卡片。卡片变多后，原版界面会把下方滑条和“完成打造”按钮顶出屏幕。v1.1.1 给制作台列表 `WBP_JewelryMaking` 加了**固定高度 240 的滚动区域**；v1.1.2 把滚动条设为常驻显示并加宽。v1.1.3 修正了运行时把整个词条窗口设为 `HitTestInvisible` 的问题——原版 `UpdateMetric` 每次填表都会把它设成该值，导致子控件可见但收不到鼠标输入。现在改为 `SelfHitTestInvisible`，面板自身仍不拦截，但滚动条可接收鼠标拖动。
+
+- 滚动条 `ScrollBarVisibility = Visible`、`AlwaysShowScrollbar = true`、`AlwaysShowScrollbarTrack = true`，宽度 `ScrollbarThickness = 20`；
+- 列表仍然显示全部宝石卡片，可以用鼠标左键拖动滚动条查看；不依赖鼠标滚轮（制作台原有的滚轮/镜头绑定没有改动）；
+- 下方滑条、制作时间和“完成打造”按钮不再随卡片数量下移；
+- 只改了界面容器，`FunctionalGemDatas` 和结算逻辑没有变化，宝石效果仍然全部生效。
+
+> v1.1.0 误改了结果层的 `WBP_JewelryResult`，不是截图里实际显示的制作台列表，所以没有效果。v1.1.1 改为修改真正承载界面卡片的 `WBP_JewelryMaking`。v1.1.3 已完成静态加载、控件树和字节码校验，并已由用户在本机游戏内确认：列表被固定高度限制，鼠标左键拖动滚动条可以正常滚动。
+
 ## 已知限制与副作用
 
 - **旧存档里已经做好的饰品不会自动生效。** 旧饰品的结算列表在制作时已经固定为只有主石；请在珠宝台重新编辑该饰品一次（或重新制作）后，新结算规则才会写入。
 - **“主石”的排序含义变了。** 原版列表第一项是 GemPower 最高的宝石；现在列表包含全部真实宝石并沿用 `AllGemDatas` 的顺序。原版中依赖列表首项的功能（例如结果界面的默认命名、制作参考预览）可能改用列表第一颗宝石，而不是最高的那颗。
 - **界面文案未改。** 原版结果界面的词条卡片固定写“主石”；现在会为每颗生效宝石生成卡片，但这些卡片可能都显示原版的“主石”文字。这只是标签文案问题，按代码分析全部宝石都已参与结算。
-- 游戏更新到其他版本后，两个被修改的蓝图字节码布局可能变化，届时不要强行安装。
-- 如果其他模组也覆盖了 `BP_JewelryActor` 或 `BP_CharacterSubsystem` 这两个包，只能有一个生效。
+- **佩戴饰品界面仍可能只显示第一项效果。** “佩戴饰品”详情卡的效果区只显示一条词条（例如 `经验获取速度 +18%`），但存档里的饰品词条数组已经包含全部宝石；所有词条仍会正常生效。这是单独的详情 UI 显示限制，本版未修改。
+- 游戏更新到其他版本后，被修改的蓝图资源可能失效，届时不要强行安装。
+- 如果其他模组也覆盖了 `BP_JewelryActor`、`BP_CharacterSubsystem` 或 `WBP_JewelryMaking` 这些包，只能有一个生效。
 - 模组只向 `Paks` 目录添加三个新文件，不覆盖或改写任何原始游戏文件；卸载时删除这三个文件即可。
 
 ## 安装
@@ -48,7 +64,7 @@
    - `GCMC-AllGemsStack_P.pak`
 4. 正常启动游戏。
 
-如果之前装过 v1.0.0 或 v1.0.1，用本版本的同名三个文件覆盖即可（运行新版 `install.bat` 也会覆盖）。
+如果之前装过 v1.0.0、v1.0.1 或 v1.0.2，用本版本的同名三个文件覆盖即可（运行新版 `install.bat` 也会覆盖）。
 
 **方式三：直接运行 PowerShell 脚本**
 
@@ -82,23 +98,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
 
 卸载不会恢复任何原始文件，因为这个模组从未覆盖过原始游戏文件。
 
-## 静态验证摘要
+## 验证状态
 
-已做（没有启动游戏）：
-
-- `retoc verify`：模组容器校验通过。
-- 新容器中两个被替换包的 chunk ID、包路径、StoreEntry 与基础容器中对应包一致，说明它是覆盖补丁而不是新增重复资源。
-- 用 CUE4Parse 挂载“原始容器 + 模组容器”后重新加载并反编译两个蓝图：
-  - `BP_JewelryActor.RebuildMainGem` 的 `JumpIfNot` 目标为 `560`，循环不再只留下最强的一颗。
-  - `BP_CharacterSubsystem.ApplyAdornmentItemModifiers` 的比较调用变为 `GreaterEqual_IntInt(i, 0)`，佩戴分支不再只处理下标 `0`。
-  - `bStackable = true` 保留，`bSelectMax` 的赋值来源变为 `bDestroyNextDay`（`DT_MineralModifiers` 的全部 90 条词条中该字段均为 `false`）。
-
-未做（按你的选择）：未做进一步游戏内数值实测。详见 `TECHNICAL-NOTES.md`。
+- v1.0.1 / v1.0.2：已在本机成功加载；只读检查最新存档时，两颗红宝石的两条 `FacetedGemSell` 词条都在已生效的属性修饰器列表中。
+- v1.1.3：`retoc verify` 通过；用 CUE4Parse 从新容器重新加载了三个被替换包，`WBP_JewelryMaking` 的新控件链为
+  `Overlay_1 → OverlaySlot_0 → ScrollBox（包在已设为高度 240 的 SizeBox_JewelryModifiers 内）→ ScrollBoxSlot → VerticalBox_JewelryModifiers → 词条卡片`，
+  并能识别 `ScrollBox` / `ScrollBoxSlot` 类型；同时读回 `AlwaysShowScrollbar=true`、`AlwaysShowScrollbarTrack=true`、`ScrollBarVisibility=Visible`、`ScrollbarThickness=20`。反编译 `UpdateMetric` 确认 `SizeBox_JewelryModifiers->SetVisibility` 的常量已从 `3 (HitTestInvisible)` 变为 `4 (SelfHitTestInvisible)`。
+- **游戏内确认（v1.1.3）：** 制作台词条区成功限制在固定高度内，鼠标左键可按住加宽后的滚动条拖动，查看其余宝石卡片；`完成打造` 按钮不再随宝石数量下移。
 
 ## 文件校验值
 
 | 文件 | 字节数 | SHA-256 |
 | --- | ---: | --- |
-| `GCMC-AllGemsStack_P.utoc` | 692 | `F5A41D34E6A9731A4B6343E8DEBEB618DD7F08CFF9E9DFE906451FF864C5CC9A` |
-| `GCMC-AllGemsStack_P.ucas` | 437572 | `3B636E9764666D387A5CE93CBBC295184EA1E1ECBA5727DA63FDA2C6FF75E6DD` |
+| `GCMC-AllGemsStack_P.utoc` | 855 | `C3B0AC9CB0B4355A8125BA2ECD9393158581FAE6014177628D1717BDB291E8C5` |
+| `GCMC-AllGemsStack_P.ucas` | 688218 | `04833CC2AED6509EC11AF1C7070E9AD179B5D13CF4D9FFC4B5D3722DFB52AA01` |
 | `GCMC-AllGemsStack_P.pak` | 347 | `75E7144577253917F6DA7312EF5E585B12FB728226A22B0938323751A6B555CD` |
