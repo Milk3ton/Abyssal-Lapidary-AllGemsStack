@@ -1,4 +1,4 @@
-# 宝石效果全叠加（All Gems Stack）v1.1.4
+# 宝石效果全叠加（All Gems Stack）v1.1.5
 
 适用游戏：**Abyssal Lapidary（地渊珠宝匠）**
 
@@ -19,6 +19,12 @@
 - 每颗宝石原本的 `Add` / `Multiply` 类型和数值不变，最终合成公式仍由**游戏原生属性系统**计算；本模组没有另写百分比公式。
 - **仿制宝石（设计图纸用的占位宝石）仍然不提供属性**，原版对“非真实宝石”的过滤保留。
 - 没有修改宝石、饰品、数据表或存档的数值。
+
+### v1.1.5 修复：全部宝石词条现在能随存档读回（已游戏内确认）
+
+在 v1.1.4 及以前，制作完成时多颗宝石的词条虽然已写入存档，但游戏加载存档时，`BPPDA_Item_Jewelry.UpdateDefaultsOnLoad` 会把已保存的 `FSItemData.Modifiers` 数组覆盖成 `FunctionalGemDatas[0].Modifiers`。因此读档后只剩下第一颗宝石的一条词条，看起来像效果没有保存；重新制作一次才会再次生效。
+
+v1.1.5 修改了这处读档逻辑：`UpdateDefaultsOnLoad` 现在保留已保存的 `ItemData.Modifiers`，不再用第 0 颗宝石覆盖。重新制作并保存一次后的饰品，读档后仍应保持全部宝石词条。
 
 ### v1.1.4 更新公告
 
@@ -44,7 +50,7 @@
 
 ## 已知限制与副作用
 
-- **旧存档里已经做好的饰品不会自动生效。** 旧饰品的结算列表在制作时已经固定为只有主石；请在珠宝台重新编辑该饰品一次（或重新制作）后，新结算规则才会写入。
+- **旧版存档里已经只保存了主石一条词条的饰品不会自动补全。** 如果旧存档的数据本身只有一条词条，请在珠宝台重新编辑该饰品一次（或重新制作）并保存；v1.1.5 之后读档会保留这份全部宝石词条。
 - **“主石”的排序含义变了。** 原版列表第一项是 GemPower 最高的宝石；现在列表包含全部真实宝石并沿用 `AllGemDatas` 的顺序。原版中依赖列表首项的功能（例如结果界面的默认命名、制作参考预览）可能改用列表第一颗宝石，而不是最高的那颗。
 - **界面文案未改。** 原版结果界面的词条卡片固定写“主石”；现在会为每颗生效宝石生成卡片，但这些卡片可能都显示原版的“主石”文字。这只是标签文案问题，按代码分析全部宝石都已参与结算。
 - **佩戴饰品界面仍可能只显示第一项效果。** “佩戴饰品”详情卡的效果区只显示一条词条（例如 `经验获取速度 +18%`），但存档里的饰品词条数组已经包含全部宝石；所有词条仍会正常生效。这是单独的详情 UI 显示限制，本版未修改。
@@ -120,11 +126,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
   `VerticalBox_0 → VerticalBoxSlot_7 → SizeBox_JewelryModifierScroll（高度 240）→ SizeBoxSlot → ScrollBox_JewelryModifier → ScrollBoxSlot → VerticalBox_JewelryModifier`，
   并能识别 `ScrollBox` / `ScrollBoxSlot` 类型；同时读回相同的滚动条常驻显示与 20 像素宽度属性。反编译确认 `VerticalBox_JewelryModifier->SetVisibility` 的条件分支常量已从 `3 (HitTestInvisible)` 变为 `4 (SelfHitTestInvisible)`。
 - **游戏内确认（v1.1.4）：** 制作完成确认界面词条列表固定在高度 240 的滚动区域内，鼠标左键可按住滚动条拖动查看全部卡片；“完成打造”“摄影模式”“保存方案”按钮不再被挤出屏幕。
+- v1.1.5：`retoc verify` 通过；用 CUE4Parse 从新容器重新加载了五个被替换包（含 `BPPDA_Item_Jewelry`），并反编译确认 `UpdateDefaultsOnLoad` 中 `K2Node_MakeStruct_SItemData.Modifiers` 的赋值来源已从 `FunctionalGemDatas[0].Modifiers` 改为 `ItemData.Modifiers`，不再覆盖存档读回的多条词条。
+- **游戏内确认（v1.1.5）：** 读取已经保存全部词条的存档后，多颗宝石的效果仍然生效，不需要重新制作。
 
 ## 文件校验值
 
 | 文件 | 字节数 | SHA-256 |
 | --- | ---: | --- |
-| `GCMC-AllGemsStack_P.utoc` | 954 | `CBDDA2D9C75C19A506B160E8DA97F98BE72F0CB31B9ADB4D178F425BFFD960CD` |
-| `GCMC-AllGemsStack_P.ucas` | 726304 | `E876773F6180B3AE8FB8D8D45EF5956E2E4F33C90D03428593E2DF00F4628B92` |
+| `GCMC-AllGemsStack_P.utoc` | 1139 | `1B34F7B6C70DB07301A36BE532DBD0247B1EDC60575F2C82EEF2DC7184A35345` |
+| `GCMC-AllGemsStack_P.ucas` | 735709 | `48356748DB2DD010F47EECE3A1D6BDEB828255674689DC0295B78F2F21325A7E` |
 | `GCMC-AllGemsStack_P.pak` | 347 | `75E7144577253917F6DA7312EF5E585B12FB728226A22B0938323751A6B555CD` |
