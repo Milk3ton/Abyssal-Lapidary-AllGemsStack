@@ -1,9 +1,9 @@
-# 宝石效果全叠加（All Gems Stack）v1.1.5
+# 宝石效果全叠加（All Gems Stack）v1.1.6
 
 适用游戏：**Abyssal Lapidary（地渊珠宝匠）**
 
 - Steam AppID：`3797790`
-- 目标版本：`1.0.7`，Steam 构建 `27480323`
+- 目标版本：`1.0.8c`，Steam 构建 `27716229`
 - 引擎：Unreal Engine `5.7.4`（`++UE5+Release-5.7-CL-51494982`），Shipping + IoStore 容器
 
 ## 这个模组改了什么
@@ -20,17 +20,24 @@
 - **仿制宝石（设计图纸用的占位宝石）仍然不提供属性**，原版对“非真实宝石”的过滤保留。
 - 没有修改宝石、饰品、数据表或存档的数值。
 
-### v1.1.5 修复：全部宝石词条现在能随存档读回
+### v1.1.6 修复：适配游戏 1.0.8c 更新
+
+游戏 1.0.8c 更新后，旧版 v1.1.5 的模组容器在新版本游戏里启动时会报错（异步加载线程的 EXCEPTION_ACCESS_VIOLATION）。原因是新版游戏重新编译了 `BP_CharacterSubsystem` 等目标包，导入表从 517 条增至 547 条，旧版补丁资源里引用的导入索引和新版本体对不上。
+
+v1.1.6 用 1.0.8c 的新原本体资产重新提取并重打了 5 个目标包的全部补丁：
+
+- `BP_JewelryActor.RebuildMainGem`：主石过滤的跳转目标 688 → 560（保留全部非仿制宝石）
+- `BP_CharacterSubsystem.ApplyAdornmentItemModifiers`：`i == 0` 判断的 `EqualEqual_IntInt` 改为 `GreaterEqual_IntInt`；`bSelectMax` 来源字段改为 `bDestroyNextDay`
+- `BPPDA_Item_Jewelry.UpdateDefaultsOnLoad`：读档时保留已保存的 `ItemData.Modifiers`
+- `WBP_JewelryMaking` / `WBP_JewelryResult`：词条列表的固定高度 240 滚动区域、常驻 20px 滚动条、`SetVisibility` 常量 3 → 4
+
+功能与 v1.1.5 一致，仅重新适配 1.0.8c 的新导入表。
+
+### v1.1.5 修复：全部宝石词条现在能随存档读回（已游戏内确认）
 
 在 v1.1.4 及以前，制作完成时多颗宝石的词条虽然已写入存档，但游戏加载存档时，`BPPDA_Item_Jewelry.UpdateDefaultsOnLoad` 会把已保存的 `FSItemData.Modifiers` 数组覆盖成 `FunctionalGemDatas[0].Modifiers`。因此读档后只剩下第一颗宝石的一条词条，看起来像效果没有保存；重新制作一次才会再次生效。
 
 v1.1.5 修改了这处读档逻辑：`UpdateDefaultsOnLoad` 现在保留已保存的 `ItemData.Modifiers`，不再用第 0 颗宝石覆盖。重新制作并保存一次后的饰品，读档后仍应保持全部宝石词条。
-注意！旧存档的多宝石饰品如果词条并没有全部生效，进入主角饰品界面重新编辑一次即可，之后存档的饰品会拥有对应的多颗宝石效果。
-
-**bug修复：**
-修复了存档后，读档的饰品效果可能只有单颗主石效果，而没有达到预期多宝石效果的bug。
-
-- 现在新存档制作好的多宝石饰品（包括重新编辑的饰品）可以正确被存档和读档。
 
 ### v1.1.4 更新公告
 
@@ -134,11 +141,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
 - **游戏内确认（v1.1.4）：** 制作完成确认界面词条列表固定在高度 240 的滚动区域内，鼠标左键可按住滚动条拖动查看全部卡片；“完成打造”“摄影模式”“保存方案”按钮不再被挤出屏幕。
 - v1.1.5：`retoc verify` 通过；用 CUE4Parse 从新容器重新加载了五个被替换包（含 `BPPDA_Item_Jewelry`），并反编译确认 `UpdateDefaultsOnLoad` 中 `K2Node_MakeStruct_SItemData.Modifiers` 的赋值来源已从 `FunctionalGemDatas[0].Modifiers` 改为 `ItemData.Modifiers`，不再覆盖存档读回的多条词条。
 - **游戏内确认（v1.1.5）：** 读取已经保存全部词条的存档后，多颗宝石的效果仍然生效，不需要重新制作。
+- **游戏内确认（v1.1.6）：** 在更新后的 1.0.8c 游戏中，安装 v1.1.6 容器后能正常进入游戏，不再报错。
+
+- v1.1.6（面向 1.0.8c）：`retoc verify` 通过；用 CUE4Parse 从更新后的游戏 Paks + 新模组容器重新加载了五个被替换包，均为 `FullyLoaded=True CanDeserialize=True`；反编译确认 `RebuildMainGem` 跳转目标为 560、`ApplyAdornmentItemModifiers` 使用 `GreaterEqual_IntInt` 与 `bDestroyNextDay`、`UpdateDefaultsOnLoad` 保留 `ItemData.Modifiers`，两个 WBP 的新滚动条 `SetVisibility` 常量已为 4。
 
 ## 文件校验值
 
 | 文件 | 字节数 | SHA-256 |
 | --- | ---: | --- |
-| `GCMC-AllGemsStack_P.utoc` | 1139 | `1B34F7B6C70DB07301A36BE532DBD0247B1EDC60575F2C82EEF2DC7184A35345` |
-| `GCMC-AllGemsStack_P.ucas` | 735709 | `48356748DB2DD010F47EECE3A1D6BDEB828255674689DC0295B78F2F21325A7E` |
+| `GCMC-AllGemsStack_P.utoc` | 1139 | `4C8410A2B73FC98F2D03347C90063A29BA6AB0D183115EECFCDFB39C9DEFC445` |
+| `GCMC-AllGemsStack_P.ucas` | 743647 | `2C476F67E93DC71B6118E1201C257D887B7A04F6B31B199C4FE9ED25CB6898DB` |
 | `GCMC-AllGemsStack_P.pak` | 347 | `75E7144577253917F6DA7312EF5E585B12FB728226A22B0938323751A6B555CD` |

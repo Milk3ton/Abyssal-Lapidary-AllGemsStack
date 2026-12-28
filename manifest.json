@@ -1,26 +1,26 @@
 {
   "name": "宝石效果全叠加 (All Gems Stack)",
   "id": "GCMC-AllGemsStack",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "created": "2026-12-28",
   "target": {
     "game": "Abyssal Lapidary",
     "steam_appid": "3797790",
-    "version": "1.0.7",
-    "steam_buildid": "27480323",
+    "version": "1.0.8c",
+    "steam_buildid": "27716229",
     "engine": "Unreal Engine 5.7.4 (++UE5+Release-5.7-CL-51494982)",
-    "executable_sha256": "6aa66b7254085542cd9403058bf6934439ab05c43aa1659854029455eb329737",
-    "base_utoc_sha256": "57084a6429632da2cf4971d450d094d3fb83ee53e664df97ddcac22fc2fb9c08",
-    "base_ucas_sha256": "3b259a9b3d7c993318a6962eea59e983ffbdbd0f8915c9e3da63c8218194dff7"
+    "executable_sha256": "26e73afd7180031d24fba2cf91ad7628ee40b29c61d2b8b2e81b5e4e726eb3b2",
+    "base_utoc_sha256": "f9f9b3b6c575a70c9a237032734fae428942da78b67668cbb340fd893da90b80",
+    "base_ucas_sha256": "22f2b53aaee69b1a4dd36ab576e1add596639fac334c01d685e971cadcc08fc6"
   },
   "payload": {
     "GCMC-AllGemsStack_P.utoc": {
       "size": 1139,
-      "sha256": "1b34f7b6c70db07301a36be532dbd0247b1edc60575f2c82eef2dc7184a35345"
+      "sha256": "4c8410a2b73fc98f2d03347c90063a29ba6ab0d183115eecfcdfb39c9defc445"
     },
     "GCMC-AllGemsStack_P.ucas": {
-      "size": 735709,
-      "sha256": "48356748db2dd010f47eece3a1d6bdeb828255674689dc0295b78f2f21325a7e"
+      "size": 743647,
+      "sha256": "2c476f67e93dc71b6118e1201c257d887b7a04f6b31b199c4fe9ed25cb6898db"
     },
     "GCMC-AllGemsStack_P.pak": {
       "size": 347,
@@ -88,10 +88,11 @@
     "in_game_tested": true,
     "v1_1_3_in_game_ui_confirmed": true,
     "retoc_verify": "verified",
-    "cpe_parse": "v1.1.5: five modified packages FullyLoaded=True CanDeserialize=True; UpdateDefaultsOnLoad decompile shows all three SItemData.Modifiers assignments source ItemData.Modifiers",
-    "user_report": "v1.1.3: crafting-page list drag confirmed; v1.1.4: finish screen list confirmed; v1.1.5: reloaded save keeps all gem modifiers confirmed",
+    "cpe_parse": "v1.1.6 (1.0.8c): five modified packages FullyLoaded=True CanDeserialize=True; UpdateDefaultsOnLoad keeps ItemData.Modifiers; ApplyAdornmentItemModifiers uses GreaterEqual_IntInt and bSelectMax=bDestroyNextDay; RebuildMainGem jump 688->560; WBP SetVisibility 3->4",
+    "user_report": "v1.1.3: crafting-page list drag confirmed; v1.1.4: finish screen list confirmed; v1.1.5: reloaded save keeps all gem modifiers confirmed; v1.1.6: boots normally on 1.0.8c without error",
     "v1_1_4_in_game_ui_confirmed": true,
-    "v1_1_5_in_game_ui_confirmed": true
+    "v1_1_5_in_game_ui_confirmed": true,
+    "v1_1_6_in_game_ui_confirmed": true
   },
   "changelog": [
     "1.0.0 - all-gem changes; static checks passed; runtime crash on loading BP_CharacterSubsystem",
@@ -102,7 +103,8 @@
     "1.1.2 - always-visible 20px scrollbar; still blocked by the parent's HitTestInvisible (not published)",
     "1.1.3 - UpdateMetric now sets SizeBox_JewelryModifiers to SelfHitTestInvisible; left-button scrollbar drag confirmed in game",
     "1.1.4 - also add fixed-height 240 draggable ScrollBox to post-finish result screen WBP_JewelryResult; switch its VerticalBox_JewelryModifier visibility 3 -> 4; confirmed in game",
-    "1.1.5 - preserve saved multi-gem Modifiers during load by not replacing them with FunctionalGemDatas[0].Modifiers; confirmed in game after reload"
+    "1.1.5 - preserve saved multi-gem Modifiers during load by not replacing them with FunctionalGemDatas[0].Modifiers; confirmed in game after reload",
+    "1.1.6 - re-patched all five packages against 1.0.8c (import table grew 517->547); boots normally on 1.0.8c"
   ],
   "install": {
     "copy_to": "GCMC/Content/Paks",

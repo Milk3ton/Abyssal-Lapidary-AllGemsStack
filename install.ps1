@@ -11,8 +11,8 @@ $ModFiles = @(
     "GCMC-AllGemsStack_P.ucas",
     "GCMC-AllGemsStack_P.pak"
 )
-$ExpectedExeHash = "6AA66B7254085542CD9403058BF6934439AB05C43AA1659854029455EB329737"
-$SupportedLabel = "Abyssal Lapidary 1.0.7 / Steam build 27480323"
+$ExpectedExeHash = "26E73AFD7180031D24FBA2CF91AD7628EE40B29C61D2B8B2E81B5E4E726EB3B2"
+$SupportedLabel = "Abyssal Lapidary 1.0.8c / Steam build 27716229"
 
 function Get-GameDir {
     param([string]$Hint)
@@ -67,7 +67,7 @@ $hash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash
 Write-Host "Game folder : $resolved"
 Write-Host "Host version: $SupportedLabel"
 if ($hash -ne $ExpectedExeHash) {
-    $msg = "Executable SHA256 differs from the supported build. This mod is byte-patched for 1.0.7 and may break other versions."
+    $msg = "Executable SHA256 differs from the supported build. This mod is byte-patched for 1.0.8c and may break other versions."
     if ($CheckOnly) { Write-Warning $msg }
     elseif (-not $Force) { throw ($msg + " Use -Force only if you know what you are doing.") }
     else { Write-Warning ($msg + " -Force supplied, continuing.") }
